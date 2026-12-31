@@ -83,7 +83,7 @@ footer{padding:0 9vw 44px;color:var(--muted);font-size:13.5px;display:flex;justi
 /* ===== قسم الأعمال v5 — بطاقات Editions، جوال أبيض بتمرير داخلي =====
    لا لايت بوكس ولا صورة كاملة ولا تحميل: الصورة الطويلة تتمرر داخل
    شاشة الجوال فقط (scroll داخلي)، والصورة نفسها غير قابلة للسحب. */
-.w4-grid{display:flex;gap:16px;margin-top:70px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-ms-overflow-style:none;padding-bottom:6px}
+.w4-grid{display:flex;gap:16px;margin-top:70px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-ms-overflow-style:none;padding-bottom:6px;scroll-behavior:smooth}
 .w4-grid::-webkit-scrollbar{display:none}
 .w4-noscript{color:rgba(255,255,255,.7);line-height:2}
 .w4-card{border:0;background:transparent;padding:0;position:relative;flex:0 0 calc((100% - 7*16px)/8);scroll-snap-align:start}
@@ -203,8 +203,13 @@ footer{padding:0 9vw 44px;color:var(--muted);font-size:13.5px;display:flex;justi
     var g = document.getElementById('w4-grid');
     if(!g) return;
     var paused = false;
-    g.addEventListener('pointerenter', function(){ paused = true; });
-    g.addEventListener('pointerleave', function(){ paused = false; });
+    /* إيقاف عند التحويم فقط على الأجهزة اللي فيها ماوس فعلاً —
+       على اللمس التحويم كان يعلق الإيقاف للأبد، فهناك يوقف بس أثناء السحب */
+    var canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    if(canHover){
+      g.addEventListener('pointerenter', function(){ paused = true; });
+      g.addEventListener('pointerleave', function(){ paused = false; });
+    }
     g.addEventListener('pointerdown', function(){ paused = true; });
     g.addEventListener('pointerup', function(){ paused = false; });
     g.addEventListener('pointercancel', function(){ paused = false; });
@@ -214,8 +219,8 @@ footer{padding:0 9vw 44px;color:var(--muted);font-size:13.5px;display:flex;justi
       var card = g.querySelector('.w4-card');
       if(!card) return;
       var step = card.offsetWidth + 16;
-      if(g.scrollLeft + g.clientWidth >= g.scrollWidth - 4){ g.scrollTo({left:0, behavior:'smooth'}); }
-      else { g.scrollBy({left: step, behavior:'smooth'}); }
+      if(g.scrollLeft + g.clientWidth >= g.scrollWidth - 4){ g.scrollLeft = 0; }
+      else { g.scrollLeft = g.scrollLeft + step; }
     }, 4000);
   })();
   /* حماية صور الأعمال: لا زر يمين، لا سحب، لا حفظ */
