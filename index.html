@@ -203,10 +203,12 @@ footer{padding:0 9vw 44px;color:var(--muted);font-size:13.5px;display:flex;justi
     var g = document.getElementById('w4-grid');
     if(!g) return;
     var paused = false;
+    g.addEventListener('pointerenter', function(){ paused = true; });
+    g.addEventListener('pointerleave', function(){ paused = false; });
     g.addEventListener('pointerdown', function(){ paused = true; });
     g.addEventListener('pointerup', function(){ paused = false; });
     g.addEventListener('pointercancel', function(){ paused = false; });
-    g.addEventListener('wheel', function(){ paused = true; clearTimeout(g._rt); g._rt = setTimeout(function(){ paused = false; }, 2500); }, {passive:true});
+    g.addEventListener('wheel', function(){ paused = true; clearTimeout(g._rt); g._rt = setTimeout(function(){ paused = false; }, 4000); }, {passive:true});
     setInterval(function(){
       if(paused || document.hidden) return;
       var card = g.querySelector('.w4-card');
@@ -214,7 +216,7 @@ footer{padding:0 9vw 44px;color:var(--muted);font-size:13.5px;display:flex;justi
       var step = card.offsetWidth + 16;
       if(g.scrollLeft + g.clientWidth >= g.scrollWidth - 4){ g.scrollTo({left:0, behavior:'smooth'}); }
       else { g.scrollBy({left: step, behavior:'smooth'}); }
-    }, 2500);
+    }, 4000);
   })();
   /* حماية صور الأعمال: لا زر يمين، لا سحب، لا حفظ */
   var worksSec = document.getElementById('works');
